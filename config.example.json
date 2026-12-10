@@ -1,0 +1,17 @@
+{
+  "embedColor": "#57F287",
+  "defaultPartySize": 4,
+  "maxPartySize": 10,
+  "messages": {
+    "joined": "Joined the party!",
+    "left": "Left the party.",
+    "closed": "LFG closed.",
+    "queueJoined": "Joined the queue for {game}.",
+    "queueMatched": "Match found for **{game}**: {members}"
+  },
+  "features": {
+    "lfg": true,
+    "queue": true,
+    "stats": true
+  }
+}

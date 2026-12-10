@@ -7,6 +7,7 @@ const path = require('path');
 const { Client, Collection, GatewayIntentBits, Events } = require('discord.js');
 const { LfgStore } = require('./utils/lfgStore');
 const { StatsStore } = require('./utils/statsStore');
+const { loadConfig, parseColor } = require('./utils/config');
 const lfgCmd = require('./commands/lfg');
 
 const token = process.env.DISCORD_TOKEN;
@@ -15,10 +16,14 @@ if (!token) {
   process.exit(1);
 }
 
+const config = loadConfig(__dirname);
+
 const client = new Client({
   intents: [GatewayIntentBits.Guilds],
 });
 
+client.config = config;
+client.embedColor = parseColor(config.embedColor, 0x57f287);
 client.commands = new Collection();
 client.lfg = new LfgStore(path.join(__dirname, 'data', 'lfg.json'));
 client.stats = new StatsStore(path.join(__dirname, 'data', 'stats.json'));
@@ -79,7 +84,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
             client.stats.record(uid, { game: result.post.game, won: false });
           }
         }
-        return interaction.reply({ content: 'Joined the party!', ephemeral: true });
+        return interaction.reply({ content: config.messages?.joined || 'Joined the party!', ephemeral: true });
       }
 
       if (action === 'leave') {
@@ -88,7 +93,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
           return interaction.reply({ content: result.reason, ephemeral: true });
         }
         await refreshLfgMessage(result.post);
-        return interaction.reply({ content: 'Left the party.', ephemeral: true });
+        return interaction.reply({ content: config.messages?.left || 'Left the party.', ephemeral: true });
       }
 
       if (action === 'close') {
@@ -97,7 +102,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
         }
         const closed = client.lfg.close(id);
         await refreshLfgMessage(closed);
-        return interaction.reply({ content: 'LFG closed.', ephemeral: true });
+        return interaction.reply({ content: config.messages?.closed || 'LFG closed.', ephemeral: true });
       }
     }
   } catch (err) {
