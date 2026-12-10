@@ -5,9 +5,22 @@ A ready-to-deploy gaming-community bot. Looking-for-group posts with join/leave/
 **No coding required.** Configure via `.env` and `config.json`.
 
 
-> BotBench **Lite** (free) — LFG, matchmaking queue, and stats. Want leaderboards, Docker + DB? See the Pro edition on BotBench.
+> RootBench **Lite** (free) — LFG, matchmaking queue, and stats.
 >
 > Not affiliated with or endorsed by Discord Inc.
+
+## Upgrade to Pro
+
+Pro adds:
+
+- `/leaderboard` — wins leaderboard, global or per-game
+- SQLite or Postgres storage instead of JSON files
+- Docker, Railway, and Render deploy configs
+
+**[Get LFG Matchmaking & Stats Bot Pro — $12](https://rootbench.gumroad.com/l/lwvvk)**
+
+Browse the [full RootBench store](https://rootbench.gumroad.com) or grab every Pro bot in the [All-Access Bundle — $39](https://rootbench.gumroad.com/l/mtlwwp).
+
 ## Features
 
 | Command | What it does |
