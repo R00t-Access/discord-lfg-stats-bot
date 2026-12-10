@@ -1,51 +1,49 @@
-# discord-lfg-stats-bot
+# Discord LFG / Matchmaking & Stats Bot
 
-Portfolio Discord **LFG / matchmaking & stats** bot for gaming communities, built with [discord.js](https://discord.js.org/) v14.
+A ready-to-deploy gaming-community bot. Looking-for-group posts with join/leave/close buttons, a FIFO matchmaking queue, and player win-rate stats.
 
-Post looking-for-group parties with join buttons, hop into a FIFO matchmaking queue (optional role-aware matching), and track per-user win/loss stats in JSON.
+**No coding required.** Configure via `.env` and `config.json`.
 
-> Demo / proof-of-work project for freelance Discord bot gigs. Built for gaming-community servers. MIT licensed.
 
+> BotBench **Lite** (free) — LFG, matchmaking queue, and stats. Want leaderboards, Docker + DB? See the Pro edition on BotBench.
+>
+> Not affiliated with or endorsed by Discord Inc.
 ## Features
 
-| Command / UI | Description |
-|--------------|-------------|
-| `/lfg` | Post an LFG embed (game, slots, optional role need) |
-| **Join** / **Leave** / **Close** buttons | Party management; auto-closes when full |
-| `/queue join` | Enter a FIFO matchmaking queue (optional role + party size) |
-| `/queue leave` / `/queue status` | Leave or inspect a queue |
-| `/stats view` | Profile: games played, wins, win rate, per-game breakdown |
-| `/stats record` | Manually record a win/loss |
+| Command | What it does |
+|---------|--------------|
+| `/lfg` | Post an LFG party card with Join / Leave / Close buttons |
+| `/queue join` / `leave` / `status` | FIFO matchmaking queue (optional role filters) |
+| `/stats` | Show a player's games played, wins, and win rate |
 
-When an LFG fills or a queue match pops, members get a `gamesPlayed` bump automatically.
+## Quick Start (15 minutes)
 
-## Setup
+### 1. Create the Discord application
 
-### 1. Create a Discord application
-
-1. Open the [Discord Developer Portal](https://discord.com/developers/applications) → **New Application**.
-2. Under **Bot**, click **Add Bot** → **Reset Token** → copy the token.
+1. [Discord Developer Portal](https://discord.com/developers/applications) → **New Application** → **Create**.
+2. **Bot** → **Add Bot** → **Reset Token** → copy token.
 3. No privileged intents required.
-4. Under **OAuth2 → URL Generator**:
-   - Scopes: `bot`, `applications.commands`
-   - Bot permissions: `Send Messages`, `Embed Links`, `Use Slash Commands`
-5. Invite the bot. Copy the **Application ID**.
+4. **OAuth2 → URL Generator**: scopes `bot` + `applications.commands`; permissions: Send Messages, Embed Links, Read Message History, View Channels.
+5. Invite the bot to your server. Copy the **Client ID** from OAuth2 → General.
+
+**Invite link** (replace `YOUR_CLIENT_ID`):
+
+```
+https://discord.com/api/oauth2/authorize?client_id=YOUR_CLIENT_ID&permissions=277025508352&scope=bot%20applications.commands
+```
+
+Permissions integer: `277025508352`
 
 ### 2. Configure
 
 ```bash
 cp .env.example .env
+cp config.example.json config.json
 ```
 
-```
-DISCORD_TOKEN=your_bot_token_here
-CLIENT_ID=your_application_client_id_here
-# GUILD_ID=optional_dev_guild_for_fast_command_deploy
-```
+Edit `.env` with your token + Client ID (+ optional `GUILD_ID`).
 
-**Never commit `.env`.**
-
-### 3. Install & deploy commands
+### 3. Install, deploy, start
 
 ```bash
 npm install
@@ -53,16 +51,39 @@ npm run deploy
 npm start
 ```
 
-## Project layout
+Try `/lfg game:Valorant size:5` and `/stats`.
 
-```
-commands/          lfg.js, queue.js, stats.js
-utils/             matchQueue, statsStore, lfgStore (unit-tested)
-data/              Runtime JSON (gitignored)
-test/
-deploy-commands.js
-index.js
-```
+## Hosting 24/7
+
+Same options as our other bots: Railway, Pterodactyl, a cheap VPS with `pm2`, or your PC for testing. Keep `.env` / `config.json` off git.
+
+## Config reference
+
+### `.env`
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `DISCORD_TOKEN` | Yes | Bot token |
+| `CLIENT_ID` | Yes | Application / Client ID |
+| `GUILD_ID` | No | Instant slash-command deploy to one server |
+
+### `config.json`
+
+| Key | Description |
+|-----|-------------|
+| `embedColor` | Embed color (hex) |
+| `defaultPartySize` | Default LFG party size |
+| `maxPartySize` | Hard cap on party size |
+| `messages.*` | Customize reply strings (`{game}`, `{members}` placeholders) |
+| `features.lfg` / `queue` / `stats` | Feature toggles |
+
+## Troubleshooting
+
+| Problem | Fix |
+|---------|-----|
+| Commands missing | `npm run deploy` (add `GUILD_ID` for instant deploy) |
+| Queue never matches | Party size / required roles may not be satisfiable — check `/queue status` |
+| Stats empty | Stats record when an LFG fills or when you use the queue match flow |
 
 ## Scripts
 
@@ -70,9 +91,9 @@ index.js
 |--------|----------------|
 | `npm start` | Run the bot |
 | `npm run deploy` | Register slash commands |
-| `npm run check` | Syntax-check every `.js` file |
-| `npm test` | Run unit tests (no Discord connection) |
+| `npm run check` | Syntax-check |
+| `npm test` | Unit tests (no Discord connection) |
 
 ## License
 
-MIT
+MIT — free to use, modify, and share. See `LICENSE`.

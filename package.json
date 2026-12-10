@@ -1,15 +1,22 @@
 {
   "name": "discord-lfg-stats-bot",
   "version": "1.0.0",
-  "description": "Portfolio Discord LFG/matchmaking & stats bot for gaming communities",
+  "description": "Ready-to-deploy Discord LFG, matchmaking queue, and player stats bot",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
     "deploy": "node deploy-commands.js",
-    "check": "node --check index.js && node --check deploy-commands.js && node --check commands/lfg.js && node --check commands/stats.js && node --check commands/queue.js && node --check utils/lfgStore.js && node --check utils/statsStore.js && node --check utils/matchQueue.js",
+    "check": "node --check index.js && node --check deploy-commands.js && node --check commands/lfg.js && node --check commands/stats.js && node --check commands/queue.js && node --check utils/lfgStore.js && node --check utils/statsStore.js && node --check utils/matchQueue.js && node --check utils/config.js",
     "test": "node --test test/matchQueue.test.js test/statsStore.test.js test/lfgStore.test.js"
   },
-  "keywords": ["discord", "bot", "lfg", "gaming", "matchmaking", "discord.js"],
+  "keywords": [
+    "discord",
+    "bot",
+    "lfg",
+    "gaming",
+    "matchmaking",
+    "discord.js"
+  ],
   "author": "Root",
   "license": "MIT",
   "engines": {
